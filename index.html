@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty Memory Game</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white flex flex-col h-full">
+    <!-- Score -->
+    <header class="bg-black p-4 flex justify-around items-center border-b-4 border-green-500">
+        <div class="text-center">
+            <p class="text-sm text-gray-400">Temps</p>
+            <p id="time" class="text-xl press-start">0s</p>
+        </div>
+        <div class="text-center">
+            <p class="text-sm text-gray-400">Coups</p>
+            <p id="moves" class="text-xl press-start">0</p>
+        </div>
+        <div class="text-center">
+            <p class="text-sm text-gray-400">Score</p>
+            <p id="score" class="text-xl press-start">0</p>
+        </div>
+    </header>
+
+    <!-- Plateau de jeu -->
+    <main class="flex-grow flex justify-center items-center p-4">
+        <div id="board" class="grid gap-2"></div>
+    </main>
+
+    <!-- Boutons -->
+    <footer class="bg-black p-4 flex justify-center gap-4 border-t-4 border-green-500">
+        <!-- Boutons pour partie non démarrée -->
+        <div id="footer-not-started" class="flex gap-4">
+            <button id="start-button" class="bg-green-500 hover:bg-green-600 text-black font-bold py-2 px-4 rounded press-start">
+                Démarrer
+            </button>
+            <button id="options-button" class="bg-blue-500 hover:bg-blue-600 text-black font-bold py-2 px-4 rounded press-start">
+                Options
+            </button>
+        </div>
+        <!-- Boutons pour partie en cours -->
+        <div id="footer-in-game" class="flex gap-4 hidden">
+            <button id="pause-button" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded press-start">
+                Pause
+            </button>
+            <button id="stop-button" class="bg-red-500 hover:bg-red-600 text-black font-bold py-2 px-4 rounded press-start">
+                Arrêter
+            </button>
+        </div>
+    </footer>
+
+    <!-- Overlay victoire -->
+    <div id="victory-panel" class="fixed inset-0 bg-black bg-opacity-80 flex flex-col justify-center items-center hidden">
+        <h1 class="text-4xl text-green-500 press-start mb-4">VICTOIRE !</h1>
+        <button id="victory-restart-button" class="bg-green-500 hover:bg-green-600 text-black font-bold py-2 px-4 rounded press-start">
+            Rejouer
+        </button>
+    </div>
+
+    <!-- Overlay options -->
+    <div id="size-selector-panel" class="fixed inset-0 bg-black bg-opacity-80 flex flex-col justify-center items-center hidden">
+        <h1 class="text-2xl text-green-500 press-start mb-4">Choisir une difficulté</h1>
+        <select id="size-selector" class="bg-gray-800 text-white p-2 rounded mb-4">
+            <option value="4">Facile - 4x4 (16 cartes)</option>
+            <option value="6">Moyen - 6x6 (36 cartes)</option>
+            <option value="8">Difficile - 8x8 (64 cartes)</option>
+        </select>
+        <button id="confirm-size-button" class="bg-green-500 hover:bg-green-600 text-black font-bold py-2 px-4 rounded press-start">
+            Confirmer
+        </button>
+    </div>
+    <div id="pause-panel" class="fixed inset-0 bg-black bg-opacity-80 flex flex-col justify-center items-center hidden">
+        <h1 class="text-4xl text-yellow-500 press-start mb-4">PAUSE</h1>
+        <button id="resume-button" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded press-start">
+            Reprendre
+        </button>
+    </div>
+
+    <!-- Overlay pause -->
+    <div id="pause-panel" class="fixed inset-0 bg-black bg-opacity-80 flex flex-col justify-center items-center hidden">
+        <h1 class="text-4xl text-yellow-500 press-start mb-4">PAUSE</h1>
+        <button id="resume-button" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded press-start">
+            Reprendre
+        </button>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
